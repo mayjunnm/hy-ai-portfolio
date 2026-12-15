@@ -1,0 +1,11 @@
+const backdrop=document.getElementById('modalBackdrop');
+const modalContent=document.getElementById('modalContent');
+const closeModal=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+document.querySelectorAll('.project-card').forEach(card=>card.addEventListener('click',()=>{const tpl=document.getElementById(card.dataset.modal);modalContent.innerHTML='';modalContent.appendChild(tpl.content.cloneNode(true));backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
+document.getElementById('modalClose').addEventListener('click',closeModal);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const nav=document.getElementById('nav');
+document.getElementById('menuToggle').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;document.getElementById('progress').style.width=(max>0?(h.scrollTop/max*100):0)+'%'});
